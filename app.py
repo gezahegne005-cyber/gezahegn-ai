@@ -25,11 +25,11 @@ client = genai.Client(api_key=api_key)
 # Sidebar settings
 with st.sidebar:
     st.header("Settings")
-    model_name = st.selectbox(
-        "Model",
-        ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.5-pro"],
-        index=0,
-    )
+   model_name = st.selectbox(
+    "Model",
+    ["gemini-3.5-flash-lite", "gemini-2.5-pro"],
+    index=0,
+)
     use_persona = st.checkbox("Biostatistics / MEAL / R & Stata persona", value=True)
     system_instruction = (
         "You are Gezahegn AI, a rigorous research and analytics assistant specializing in "
