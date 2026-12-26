@@ -1,0 +1,9 @@
+python-dotenv
+streamlit
+google-genai
+pandas
+openpyxl
+pypdf
+python-docx
+python-pptx
+pillow
