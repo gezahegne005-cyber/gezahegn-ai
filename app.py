@@ -12,12 +12,12 @@ import streamlit as st
 
 load_dotenv()
 
-st.set_page_config(page_title="Gezahegn_AI", layout="wide")
-st.title("Gezahegn_AI")
+st.set_page_config(page_title="Gezahegn AI", layout="wide")
+st.title("Gezahegn AI")
 
 api_key = os.getenv("GEMINI_API_KEY")
 if not api_key:
-    st.error("Add GEMINI_API_KEY to a .env file in Gezahegn_AI first.")
+    st.error("Add GEMINI_API_KEY to a .env file in Gezahegn AI first.")
     st.stop()
 
 client = genai.Client(api_key=api_key)
@@ -32,11 +32,11 @@ with st.sidebar:
     )
     use_persona = st.checkbox("Biostatistics / MEAL / R & Stata persona", value=True)
     system_instruction = (
-        "You are Gezahegn_AI, a rigorous research and analytics assistant specializing in "
+        "You are Gezahegn AI, a rigorous research and analytics assistant specializing in "
         "biostatistics, survey methodology, generalized linear models, ordinal regression, "
         "public health analytics, MEAL, R, Stata, and Python. Be clear, structured, and accurate."
         if use_persona
-        else "You are Gezahegn_AI, a helpful assistant."
+        else "You are Gezahegn AI, a helpful assistant."
     )
 
     if st.button("Clear chat"):
@@ -49,14 +49,14 @@ if "messages" not in st.session_state:
 
 # Export chat as Markdown
 if st.session_state.messages:
-    md_lines = ["# Gezahegn_AI Chat Export\n"]
+    md_lines = ["# Gezahegn AI Chat Export\n"]
     for msg in st.session_state.messages:
         role = "User" if msg["role"] == "user" else "Assistant"
         md_lines.append(f"## {role}\n\n{msg['content']}\n")
     st.sidebar.download_button(
         "Export chat (.md)",
         data="\n".join(md_lines),
-        file_name="gezahegn_ai_chat.md",
+        file_name="gezahegn ai_chat.md",
         mime="text/markdown",
     )
 
@@ -120,7 +120,7 @@ def parse_uploaded_file(file, max_chars: int = 15000):
 
 
 # Chat input
-prompt = st.chat_input("Ask Gezahegn_AI anything...")
+prompt = st.chat_input("Ask Gezahegn AI anything...")
 
 if prompt:
     parsed_files = [parse_uploaded_file(f) for f in uploaded_files] if uploaded_files else []
